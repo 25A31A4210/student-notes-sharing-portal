@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyShare | Student Notes Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f5f7fc;
+    color: #202b45;
+}
+
+header {
+    background: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 12px #0000000c;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #5146d8;
+}
+
+nav a {
+    text-decoration: none;
+    color: #303b54;
+    margin-left: 22px;
+    font-size: 14px;
+}
+
+.hero {
+    padding: 65px 7%;
+    background: linear-gradient(120deg, #5146d8, #8175ef);
+    color: white;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+    color: #eeeaff;
+}
+
+.search {
+    max-width: 550px;
+    margin: auto;
+    display: flex;
+    background: white;
+    padding: 7px;
+    border-radius: 10px;
+}
+
+.search input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 12px;
+    font-size: 15px;
+}
+
+.container {
+    padding: 45px 7%;
+}
+
+.section-title {
+    font-size: 25px;
+    margin-bottom: 22px;
+}
+
+.categories {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 16px;
+    margin-bottom: 45px;
+}
+
+.category {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    text-align: center;
+    cursor: pointer;
+    border: 1px solid #e9eaf3;
+    transition: 0.2s;
+}
+
+.category:hover,
+.category.active {
+    border-color: #5146d8;
+    transform: translateY(-4px);
+    box-shadow: 0 5px 18px #5146d822;
+}
+
+.category .emoji {
+    font-size: 30px;
+    margin-bottom: 10px;
+}
+
+.upload-box {
+    background: white;
+    padding: 25px;
+    border-radius: 13px;
+    margin-bottom: 45px;
+    border: 1px solid #e9eaf3;
+}
+
+.upload-box input,
+.upload-box select {
+    width: 100%;
+    padding: 12px;
+    margin: 9px 0 16px;
+    border: 1px solid #dfe2ed;
+    border-radius: 7px;
+}
+
+button {
+    background: #5146d8;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #3930b0;
+}
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 18px;
+}
+
+.note-card {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e9eaf3;
+}
+
+.note-icon {
+    font-size: 35px;
+    margin-bottom: 12px;
+}
+
+.note-card h3 {
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.note-card p {
+    color: #737d94;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.note-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.note-actions button {
+    font-size: 12px;
+    padding: 9px 12px;
+}
+
+.delete-btn {
+    background: #e94b65;
+}
+
+.delete-btn:hover {
+    background: #c52f49;
+}
+
+.message {
+    margin: 12px 0;
+    font-size: 14px;
+    color: #18834b;
+}
+
+.error {
+    color: #d52d45;
+}
+
+.empty {
+    color: #737d94;
+    padding: 25px 0;
+}
+
+footer {
+    text-align: center;
+    background: #202b45;
+    color: white;
+    padding: 25px;
+    margin-top: 50px;
+}
+
+@media(max-width: 600px) {
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0 7px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">📚 StudyShare</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#subjects">Subjects</a>
+        <a href="#upload">Upload Notes</a>
+        <a href="#notes">Explore</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Share Knowledge. Learn Together.</h1>
+    <p>Your one-stop destination for college notes and study materials.</p>
+
+    <div class="search">
+        <input type="text" id="searchInput"
+        placeholder="Search notes by title or subject...">
+    </div>
+</section>
+
+<main class="container">
+
+    <section id="subjects">
+        <h2 class="section-title">Explore Subjects</h2>
+
+        <div class="categories">
+            <div class="category active" data-subject="All">
+                <div class="emoji">📚</div>
+                <h3>All Notes</h3>
+            </div>
+
+            <div class="category" data-subject="Python">
+                <div class="emoji">🐍</div>
+                <h3>Python</h3>
+            </div>
+
+            <div class="category" data-subject="Java">
+                <div class="emoji">☕</div>
+                <h3>Java</h3>
+            </div>
+
+            <div class="category" data-subject="DBMS">
+                <div class="emoji">🗄️</div>
+                <h3>DBMS</h3>
+            </div>
+
+            <div class="category" data-subject="Mathematics">
+                <div class="emoji">📐</div>
+                <h3>Mathematics</h3>
+            </div>
+
+            <div class="category" data-subject="Computer Networks">
+                <div class="emoji">🌐</div>
+                <h3>Computer Networks</h3>
+            </div>
+        </div>
+    </section>
+
+    <section id="upload">
+        <h2 class="section-title">Upload Your Notes</h2>
+
+        <div class="upload-box">
+            <form id="uploadForm">
+
+                <label>Note Title</label>
+                <input type="text" id="noteTitle"
+                placeholder="Enter note title" required>
+
+                <label>Select Subject</label>
+                <select id="noteSubject" required>
+                    <option value="">Choose subject</option>
+                    <option>Python</option>
+                    <option>Java</option>
+                    <option>DBMS</option>
+                    <option>Mathematics</option>
+                    <option>Computer Networks</option>
+                    <option>Other</option>
+                </select>
+
+                <label>Upload File (PDF, DOC, PPT or TXT)</label>
+                <input type="file" id="noteFile"
+                accept=".pdf,.doc,.docx,.ppt,.pptx,.txt" required>
+
+                <p class="message" id="message"></p>
+
+                <button type="submit">⬆ Upload Notes</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="notes">
+        <h2 class="section-title">Available Study Materials</h2>
+        <div class="notes-grid" id="notesGrid"></div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 StudyShare | Built for Students, Powered by Knowledge.</p>
+</footer>
+
+<script>
+const DB_NAME = "StudyShareDB";
+const STORE_NAME = "notes";
+
+let database;
+let selectedSubject = "All";
+let searchText = "";
+
+const grid = document.getElementById("notesGrid");
+const message = document.getElementById("message");
+
+function showMessage(text, isError = false) {
+    message.textContent = text;
+    message.className = isError ? "message error" : "message";
+}
+
+function openDatabase() {
+    return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, 1);
+
+        request.onupgradeneeded = () => {
+            const db = request.result;
+
+            if (!db.objectStoreNames.contains(STORE_NAME)) {
+                db.createObjectStore(STORE_NAME, {
+                    keyPath: "id",
+                    autoIncrement: true
+                });
+            }
+        };
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+}
+
+function getAllNotes() {
+    return new Promise((resolve, reject) => {
+        const transaction = database.transaction(
+            STORE_NAME, "readonly"
+        );
+
+        const request = transaction
+            .objectStore(STORE_NAME)
+            .getAll();
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+}
+
+function saveNote(note) {
+    return new Promise((resolve, reject) => {
+        const transaction = database.transaction(
+            STORE_NAME, "readwrite"
+        );
+
+        transaction.objectStore(STORE_NAME).add(note);
+
+        transaction.oncomplete = () => resolve();
+        transaction.onerror = () => reject(transaction.error);
+    });
+}
+
+function removeNote(id) {
+    return new Promise((resolve, reject) => {
+        const transaction = database.transaction(
+            STORE_NAME, "readwrite"
+        );
+
+        transaction.objectStore(STORE_NAME).delete(id);
+
+        transaction.oncomplete = () => resolve();
+        transaction.onerror = () => reject(transaction.error);
+    });
+}
+
+function addText(parent, tag, value, className = "") {
+    const element = document.createElement(tag);
+    element.textContent = value;
+    if (className) element.className = className;
+    parent.appendChild(element);
+    return element;
+}
+
+async function displayNotes() {
+    grid.replaceChildren();
+
+    let notes;
+
+    try {
+        notes = await getAllNotes();
+    } catch (error) {
+        grid.textContent = "Could not load notes.";
+        return;
+    }
+
+    const filtered = notes.filter(note => {
+        const matchesSubject =
+            selectedSubject === "All" ||
+            note.subject === selectedSubject;
+
+        const matchesSearch =
+            note.title.toLowerCase().includes(searchText) ||
+            note.subject.toLowerCase().includes(searchText) ||
+            note.fileName.toLowerCase().includes(searchText);
+
+        return matchesSubject && matchesSearch;
+    });
+
+    if (filtered.length === 0) {
+        addText(grid, "p", "No notes found. Upload the first notes!", "empty");
+        return;
+    }
+
+    filtered.sort((a, b) => b.id - a.id);
+
+    filtered.forEach(note => {
+        const card = document.createElement("article");
+        card.className = "note-card";
+
+        addText(card, "div", "📄", "note-icon");
+        addText(card, "h3", note.title);
+        addText(card, "p", "Subject: " + note.subject);
+        addText(card, "p", "File: " + note.fileName);
+        addText(card, "p", "Size: " +
+            (note.file.size / 1024).toFixed(1) + " KB");
+
+        const actions = document.createElement("div");
+        actions.className = "note-actions";
+
+        const download = document.createElement("button");
+        download.textContent = "⬇ Download";
+        download.addEventListener("click", () => {
+            const url = URL.createObjectURL(note.file);
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = note.fileName;
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        });
+
+        const remove = document.createElement("button");
+        remove.textContent = "Delete";
+        remove.className = "delete-btn";
+
+        remove.addEventListener("click", async () => {
+            if (confirm("Delete this note?")) {
+                try {
+                    await removeNote(note.id);
+                    displayNotes();
+                } catch (error) {
+                    alert("Could not delete the note.");
+                }
+            }
+        });
+
+        actions.append(download, remove);
+        card.appendChild(actions);
+        grid.appendChild(card);
+    });
+}
+
+document.getElementById("uploadForm")
+.addEventListener("submit", async event => {
+    event.preventDefault();
+
+    const title = document.getElementById("noteTitle").value.trim();
+    const subject = document.getElementById("noteSubject").value;
+    const file = document.getElementById("noteFile").files[0];
+
+    if (!title || !subject || !file) {
+        showMessage("Please fill in all fields.", true);
+        return;
+    }
+
+    const allowedExtensions = [
+        "pdf", "doc", "docx", "ppt", "pptx", "txt"
+    ];
+
+    const extension = file.name.split(".").pop().toLowerCase();
+
+    if (!allowedExtensions.includes(extension)) {
+        showMessage("Please select a supported document file.", true);
+        return;
+    }
+
+    if (file.size > 10 * 1024 * 1024) {
+        showMessage("File must be smaller than 10 MB.", true);
+        return;
+    }
+
+    try {
+        await saveNote({
+            title: title,
+            subject: subject,
+            fileName: file.name,
+            file: file,
+            createdAt: new Date().toISOString()
+        });
+
+        event.target.reset();
+        showMessage("Your notes were uploaded successfully!");
+        await displayNotes();
+
+    } catch (error) {
+        showMessage("Upload failed. Browser storage may be full.", true);
+    }
+});
+
+document.getElementById("searchInput")
+.addEventListener("input", event => {
+    searchText = event.target.value.toLowerCase().trim();
+    displayNotes();
+});
+
+document.querySelectorAll(".category").forEach(category => {
+    category.addEventListener("click", () => {
+        document.querySelectorAll(".category")
+            .forEach(item => item.classList.remove("active"));
+
+        category.classList.add("active");
+        selectedSubject = category.dataset.subject;
+        displayNotes();
+    });
+});
+
+async function initialize() {
+    try {
+        database = await openDatabase();
+        await displayNotes();
+    } catch (error) {
+        grid.textContent =
+            "Your browser does not support the required local storage.";
+    }
+}
+
+initialize();
+</script>
+
+</body>
+</html>
